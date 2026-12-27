@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: aalmasri04 <marvin@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 10:31:30 by aalmasri04        #+#    #+#             */
-/*   Updated: 2026/12/27 10:31:30 by aalmasri04       ###   ########.fr       */
+/*   Created: 2026/12/27 10:42:48 by aalmasri04        #+#    #+#             */
+/*   Updated: 2026/12/27 10:42:48 by aalmasri04       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 int	main(void)
 {
-	t_ps	ps;
+	t_bench	bench;
 
-	ps = (t_ps){0};
-	ps.strategy = COMPLEX;
-	put_str(1, "expected: Complex / O(n log n)\n");
-	print_strategy(&ps);
+	bench = (t_bench){0};
+	bench.strategy = COMPLEX;
+	ft_putendl_fd("expected: Complex / O(n log n)", 1);
+	print_strategy(&bench);
 	return (0);
 }

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: aalmasri04 <marvin@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 10:31:30 by aalmasri04        #+#    #+#             */
-/*   Updated: 2026/12/27 10:31:30 by aalmasri04       ###   ########.fr       */
+/*   Created: 2026/12/27 10:42:48 by aalmasri04        #+#    #+#             */
+/*   Updated: 2026/12/27 10:42:48 by aalmasri04       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,14 @@
 
 int	main(void)
 {
-	t_ps	ps;
+	t_stack	*a;
 
-	start(&ps, 3, (int []){2, 1, 3});
-	compute_disorder(&ps);
-	check_int("ps.mistakes", ps.mistakes, 1);
-	check_int("ps.pairs", ps.pairs, 3);
-	free_all(&ps);
+	a = NULL;
+	parse_numbers("1 2 3", &a);
+	check_int("compute_disorder(a) * 100", compute_disorder(a) * 100, 0);
+	stack_clear(&a);
+	parse_numbers("3 2 1", &a);
+	check_int("compute_disorder(a) * 100", compute_disorder(a) * 100, 100);
+	stack_clear(&a);
 	return (0);
 }

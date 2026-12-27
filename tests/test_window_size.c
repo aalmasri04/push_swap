@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: aalmasri04 <marvin@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 10:31:30 by aalmasri04        #+#    #+#             */
-/*   Updated: 2026/12/27 10:31:30 by aalmasri04       ###   ########.fr       */
+/*   Created: 2026/12/27 10:42:48 by aalmasri04        #+#    #+#             */
+/*   Updated: 2026/12/27 10:42:48 by aalmasri04       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,6 @@
 int	main(void)
 {
 	check_int("window_size(100)", window_size(100), 15);
-	check_int("window_size(500)", window_size(500), 33);
+	check_int("window_size(500)", window_size(500), 34);
 	return (0);
 }

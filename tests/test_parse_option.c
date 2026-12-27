@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: aalmasri04 <marvin@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 10:31:30 by aalmasri04        #+#    #+#             */
-/*   Updated: 2026/12/27 10:31:30 by aalmasri04       ###   ########.fr       */
+/*   Created: 2026/12/27 10:42:48 by aalmasri04        #+#    #+#             */
+/*   Updated: 2026/12/27 10:42:48 by aalmasri04       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 int	main(void)
 {
-	t_ps	ps;
+	t_bench	bench;
 
-	ps = (t_ps){0};
-	check_int("parse_option(&ps, '--simple')",
-		parse_option(&ps, "--simple"), 1);
-	check_int("ps.strategy == SIMPLE", ps.strategy == SIMPLE, 1);
-	check_int("parse_option(&ps, '42')", parse_option(&ps, "42"), 0);
+	bench = (t_bench){0};
+	check_int("parse_option('--simple', &bench)",
+		parse_option("--simple", &bench), 1);
+	check_int("bench.strategy == SIMPLE", bench.strategy == SIMPLE, 1);
+	check_int("parse_option('42', &bench)", parse_option("42", &bench), 0);
 	return (0);
 }

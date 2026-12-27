@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: aalmasri04 <marvin@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 10:31:30 by aalmasri04        #+#    #+#             */
-/*   Updated: 2026/12/27 10:31:30 by aalmasri04       ###   ########.fr       */
+/*   Created: 2026/12/27 10:42:48 by aalmasri04        #+#    #+#             */
+/*   Updated: 2026/12/27 10:42:48 by aalmasri04       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,12 @@
 
 int	main(void)
 {
-	t_ps	ps;
+	t_bench	bench;
 
-	start(&ps, 2, (int []){2, 1});
-	compute_disorder(&ps);
-	record_op(&ps, SA);
-	put_str(1, "expected: disorder 100.00%, 1 operation, sa: 1\n");
-	print_bench(&ps);
-	free_all(&ps);
+	bench = (t_bench){0};
+	bench.disorder = 0.4;
+	bench.pb = 2;
+	ft_putendl_fd("expected: 40.00%, O(n√n), total_ops 2, pb 2", 1);
+	print_bench(&bench);
 	return (0);
 }
