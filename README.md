@@ -133,7 +133,7 @@ Highest number of operations over 80 random lists of each size:
 
 ### Use of AI
 
-The stack structure and its functions, the operations and the indexing were first written
-without this AI. Claude, an AI assistant by Anthropic, corrected them to follow the Norm
-and added the operation counters. It also wrote the parsing, the disorder, the sorting
+The stack structure and its functions, the operations and the indexing are based on the
+learners' own starting code. Claude, an AI assistant by Anthropic, adapted them to the
+Norm and added the operation counters. It wrote the parsing, the disorder, the sorting
 algorithms, the benchmark, the Makefile, the tests and this README.
