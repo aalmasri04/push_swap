@@ -5,53 +5,51 @@
 #                                                      +:+ +:+         +:+     #
 #   By: aalmasri04 <marvin@42.fr>                    +#+  +:+       +#+        #
 #                                                  +#+#+#+#+#+   +#+           #
-#   Created: 2026/12/27 10:24:12 by aalmasri04          #+#    #+#             #
-#   Updated: 2026/12/27 10:28:38 by aalmasri04         ###   ########.fr       #
+#   Created: 2026/12/27 10:42:48 by aalmasri04          #+#    #+#             #
+#   Updated: 2026/12/27 10:42:48 by aalmasri04         ###   ########.fr       #
 #                                                                              #
 # **************************************************************************** #
 
-NAME		= push_swap
-BONUS_NAME	= checker
+NAME	= push_swap
 
-CC			= cc
-CFLAGS		= -Wall -Wextra -Werror
-CPPFLAGS	= -Iincludes -Ibonus -MMD -MP
+CC		= cc
+CFLAGS	= -Wall -Wextra -Werror -Iinclude
 
-COMMON		= srcs/parse.c srcs/options.c srcs/ranks.c srcs/stack.c \
-			  srcs/operations.c srcs/record.c srcs/helpers.c srcs/output.c \
-			  srcs/utils.c srcs/memory.c
-SRCS		= $(COMMON) srcs/main.c srcs/adaptive.c srcs/sort_small.c \
-			  srcs/sort_simple.c srcs/longest_run.c srcs/cheapest.c \
-			  srcs/sort_medium.c srcs/sort_complex.c srcs/move.c srcs/bench.c
-BONUS_SRCS	= $(COMMON) bonus/checker_bonus.c bonus/read_op_bonus.c
+SRCS	= src/main.c \
+		  src/algorithms/disorder.c \
+		  src/algorithms/indexing.c \
+		  src/operations/push.c \
+		  src/operations/reverse_rotate.c \
+		  src/operations/rotate.c \
+		  src/operations/swap.c \
+		  src/parsing/parsing.c \
+		  src/sorting/sort_adaptive.c \
+		  src/sorting/sort_complex.c \
+		  src/sorting/sort_medium.c \
+		  src/sorting/sort_simple.c \
+		  src/stack/stack_init.c \
+		  src/stack/stack_utils.c \
+		  src/utils/bench.c \
+		  src/utils/error.c \
+		  src/utils/free.c \
+		  src/utils/print.c
 
-OBJ_DIR		= obj
-OBJS		= $(SRCS:%.c=$(OBJ_DIR)/%.o)
-BONUS_OBJS	= $(BONUS_SRCS:%.c=$(OBJ_DIR)/%.o)
+OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-bonus: $(BONUS_NAME)
-
-$(BONUS_NAME): $(BONUS_OBJS)
-	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
-
-$(OBJ_DIR)/%.o: %.c
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+%.o: %.c include/push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJ_DIR)
+	rm -f $(OBJS)
 
 fclean: clean
-	rm -f $(NAME) $(BONUS_NAME)
+	rm -f $(NAME)
 
-re: fclean
-	$(MAKE) all
+re: fclean all
 
-.PHONY: all bonus clean fclean re
-
--include $(sort $(OBJS:.o=.d) $(BONUS_OBJS:.o=.d))
+.PHONY: all clean fclean re
