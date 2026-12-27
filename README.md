@@ -44,6 +44,19 @@ At most one strategy can be given. Invalid numbers, values outside the `int` ran
 duplicates, empty arguments and unknown options print `Error` on stderr and exit
 with status 1.
 
+## Tests
+
+`tests/` holds one small `main` per function, such as `tests/test_stack_push.c`.
+They are not part of `push_swap`.
+
+```sh
+sh tests/run.sh              # runs them all
+sh tests/run.sh stack_push   # runs only the one for stack_push
+```
+
+A line starting with `OK` or `KO` is checked automatically. For the functions that
+print, compare the output with the `expected` line above it.
+
 ## Algorithms
 
 Values are first replaced by their rank (0 for the smallest, n - 1 for the biggest).
@@ -152,5 +165,5 @@ every ordering of 5 numbers at most 10.
 ### Use of AI
 
 Claude, an AI assistant by Anthropic, was given the subject and wrote the first version
-of this repository: the source code of `push_swap` and `checker`, the Makefile and this
-README. It also ran the tests behind the results above.
+of this repository: the source code of `push_swap` and `checker`, the Makefile, this
+README and the test programs in `tests/`. It also ran the tests behind the results above.
